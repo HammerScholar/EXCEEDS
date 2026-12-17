@@ -105,6 +105,7 @@ class Trainer(object):
 
                 pred = torch.zeros_like(outputs, dtype=torch.bool)
                 pred[..., 1:] = outputs[..., 1:] > 0
+                pred &= grid_mask2d.unsqueeze(-1)
                 predict_events = utils.decode(pred, self.vocab)
 
                 gold_res.extend(golden_events)
@@ -143,6 +144,7 @@ class Trainer(object):
 
                 pred = torch.zeros_like(outputs, dtype=torch.bool)
                 pred[..., 1:] = outputs[..., 1:] > 0
+                pred &= grid_mask2d.unsqueeze(-1)
                 predict_events = utils.decode(pred, self.vocab)
 
                 gold_res.extend(golden_events)
